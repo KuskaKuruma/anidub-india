@@ -22,7 +22,7 @@
     const labels = {
       'index.html': 'Browse',
       'watchlist.html': 'My List',
-      'schedule.html': 'Airing Now',
+      'schedule.html': 'Schedule',
     };
     return { href, label: labels[base] || 'Previous page' };
   }
