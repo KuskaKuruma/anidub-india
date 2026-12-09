@@ -1,7 +1,7 @@
 // Back navigation and library state for multi-page browse (index ↔ anime ↔ watchlist).
 
 (function () {
-  const SCROLL_KEY = 'anidub_library_scroll_y';
+  const SCROLL_KEY = 'dubbedanime_library_scroll_y';
 
   /** Same-site .html paths only — used in ?from= on anime links. */
   function safeFromPage(page) {

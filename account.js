@@ -341,7 +341,7 @@ function showWelcomePopup(user) {
   overlay.id = 'welcomeOverlay';
   overlay.innerHTML = `
     <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-      <h2 id="welcomeTitle">Welcome to AniDub India</h2>
+      <h2 id="welcomeTitle">Welcome to DubbedAnime</h2>
       <p class="welcome-lead">Pick a username and the dub language you watch. A phone number is optional. You can change these later from Edit profile.</p>
       <label for="welcomeUsername">Username</label>
       <input id="welcomeUsername" type="text" minlength="3" maxlength="20"
