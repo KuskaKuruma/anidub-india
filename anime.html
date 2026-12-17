@@ -1,9 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DubbedAnime</title>
+  <title>Anime Dub — DubbedAnime</title>
+  <meta name="description" content="See which Indian languages this anime is dubbed in, and where to stream it." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d0d14" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DubbedAnime" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Anime Dub — DubbedAnime" />
+  <meta property="og:description" content="See which Indian languages this anime is dubbed in, and where to stream it." />
+  <meta name="twitter:card" content="summary" />
+  <script src="seo.js"></script>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('id');
+      if (!id) {
+        window.seo.apply({
+          title: 'Anime not found — DubbedAnime',
+          description: 'This anime is not in the DubbedAnime library.',
+          path: 'anime.html',
+          robots: 'noindex, follow',
+        });
+        return;
+      }
+      window.seo.apply({
+        title: 'Anime Dub — DubbedAnime',
+        description: 'See which Indian languages this anime is dubbed in, and where to stream it.',
+        path: 'anime.html?id=' + encodeURIComponent(id),
+        robots: 'index, follow',
+      });
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -95,6 +126,8 @@
     }
     .back-link:hover { color: var(--text); }
     .anime-title { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .crumbs { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; }
+    .crumbs a { color: var(--accent); text-decoration: none; }
     .anime-title-jp { font-size: 1rem; color: var(--text-muted); margin-bottom: 16px; }
 
     .meta-row {
@@ -135,6 +168,11 @@
       margin-bottom: 16px; padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
+    .faq { margin-top: 12px; }
+    .faq h2 { font-size: 1.05rem; margin-bottom: 8px; }
+    .faq details { border-top: 1px solid var(--border); padding: 10px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+    .faq p { color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
 
     /* Dubs grouped by season */
     .season-block { margin-bottom: 32px; }
@@ -348,7 +386,7 @@
   function renderPage(anime, seasons, dubs) {
     const src = posterUrl(anime);
     const imgEl = src
-      ? `<img src="${src}" alt="${anime.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+      ? `<img src="${src}" alt="${anime.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
       : '';
     const placeholder = `<div class="poster-placeholder" ${src ? 'style="display:none"' : ''}>${anime.title}</div>`;
 
@@ -398,16 +436,13 @@
       seasonHtml = '<p class="no-dubs">No dub information recorded yet. <a href="https://forms.google.com" style="color:var(--accent)">Submit a dub →</a></p>';
     }
 
-    const malUrl = anime.mal_id ? `https://myanimelist.net/anime/${anime.mal_id}` : null;
-
-    document.title = `${anime.title} — DubbedAnime`;
-
     return `
     <div class="hero-bg">
       <div class="hero-inner">
         <div class="hero-back-slot" id="animeBackSlot"></div>
         <div class="poster">${imgEl}${placeholder}</div>
         <div class="hero-info">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Library</a> <span aria-hidden="true">/</span> <span>${esc(anime.title)}</span></nav>
           <h1 class="anime-title">${anime.title}</h1>
           ${anime.title_jp ? `<div class="anime-title-jp">${anime.title_jp}</div>` : ''}
           <div class="meta-row">
@@ -429,7 +464,148 @@
     <div class="content">
       <div class="section-hd">Dub Availability</div>
       ${seasonHtml}
+      ${faqHtml(animeFaqs(anime, dubs))}
     </div>`;
+  }
+
+  const LANG_BCP = {
+    Tamil: 'ta', Telugu: 'te', Hindi: 'hi', Malayalam: 'ml',
+    Kannada: 'kn', English: 'en', Bengali: 'bn',
+  };
+
+  const TRACKED_LANGS = ['Tamil', 'Telugu', 'Hindi', 'Malayalam', 'Kannada'];
+
+  function esc(value) {
+    return String(value ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  }
+
+  function listWords(items) {
+    if (items.length <= 1) return items.join('');
+    if (items.length === 2) return `${items[0]} and ${items[1]}`;
+    return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
+  }
+
+  function animeFaqs(anime, dubs) {
+    const listed = dubLanguages(dubs).filter((lang) => TRACKED_LANGS.includes(lang));
+    const missing = TRACKED_LANGS.filter((lang) => !listed.includes(lang));
+    const listedText = listed.length
+      ? `${anime.title} is listed with ${listWords(listed)} dubs.`
+      : `${anime.title} does not have an Indian-language dub listed yet.`;
+    const missingText = missing.length
+      ? ` ${listWords(missing)} ${missing.length === 1 ? 'is' : 'are'} not listed.`
+      : '';
+    const platforms = [...new Set(dubs.map((dub) => dub.platform).filter(Boolean))];
+    const faqs = [{
+      q: `Which Indian languages is ${anime.title} dubbed in?`,
+      a: `${listedText}${missingText}`,
+    }];
+    faqs.push(platforms.length ? {
+      q: `Where can I watch the ${anime.title} dub?`,
+      a: `DubbedAnime lists ${listWords(platforms)}. The table above has the language, status, and episode notes. DubbedAnime does not stream the show.`,
+    } : {
+      q: `Does DubbedAnime stream ${anime.title}?`,
+      a: 'No. DubbedAnime only records dub language, platform, and status. It does not host video.',
+    });
+    return faqs;
+  }
+
+  function faqHtml(faqs) {
+    return `<section class="faq"><h2>Questions</h2>${faqs.map((faq) =>
+      `<details open><summary>${esc(faq.q)}</summary><p>${esc(faq.a)}</p></details>`
+    ).join('')}</section>`;
+  }
+
+  function dubLanguages(dubs) {
+    const seen = new Set();
+    return dubs.map(d => d.language).filter(lang => {
+      if (!lang || seen.has(lang)) return false;
+      seen.add(lang);
+      return true;
+    }).sort((a, b) => langRank(a) - langRank(b));
+  }
+
+  function absolutePoster(anime) {
+    const src = posterUrl(anime);
+    return src && /^https?:\/\//i.test(src) ? src : '';
+  }
+
+  function animeDocumentTitle(anime, langs) {
+    const suffix = ' — DubbedAnime';
+    const shown = langs.slice(0, 3).join(', ');
+    const withLangs = shown ? `${anime.title} (${shown}) Dub${suffix}` : `${anime.title} Dub${suffix}`;
+    if (withLangs.length <= 70) return withLangs;
+    const short = `${anime.title} Dub${suffix}`;
+    if (short.length <= 70) return short;
+    return `${anime.title}${suffix}`;
+  }
+
+  function compactJson(value) {
+    if (Array.isArray(value)) {
+      const items = value.map(compactJson).filter(item => item != null && item !== '');
+      return items.length ? items : undefined;
+    }
+    if (value && typeof value === 'object') {
+      const out = {};
+      for (const [key, item] of Object.entries(value)) {
+        const next = compactJson(item);
+        if (next != null && next !== '') out[key] = next;
+      }
+      return out;
+    }
+    return value;
+  }
+
+  function applyAnimeSeo(anime, dubs) {
+    const langs = dubLanguages(dubs);
+    const langText = langs.length ? langs.join(', ') : '';
+    const synopsis = String(anime.synopsis || '').replace(/\s+/g, ' ').trim();
+    const lead = langText
+      ? `Where to watch ${anime.title} dubbed in ${langText}.`
+      : `Indian language dub status for ${anime.title}.`;
+    const description = window.seo.clip(`${lead}${synopsis ? ' ' + synopsis : ''}`, 160);
+    const image = absolutePoster(anime);
+    const pagePath = `anime.html?id=${encodeURIComponent(anime.id)}`;
+    const pageUrl = `https://dubbedanime.in/${pagePath}`;
+    window.seo.apply({
+      title: animeDocumentTitle(anime, langs),
+      description,
+      path: pagePath,
+      image,
+      imageAlt: `${anime.title} poster`,
+      robots: 'index, follow',
+    });
+    const kind = /movie/i.test(anime.type || '') ? 'Movie' : 'TVSeries';
+    window.seo.jsonLd(compactJson({
+      '@context': 'https://schema.org',
+      '@type': kind,
+      name: anime.title,
+      alternateName: anime.title_jp || anime.japanese_title,
+      description,
+      image,
+      genre: anime.genre,
+      datePublished: anime.year ? String(anime.year) : undefined,
+      inLanguage: langs.map(lang => LANG_BCP[lang] || lang),
+      url: pageUrl,
+      sameAs: anime.mal_id ? `https://myanimelist.net/anime/${anime.mal_id}` : undefined,
+    }), 'seo-jsonld');
+    const faqs = animeFaqs(anime, dubs);
+    window.seo.jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    }, 'seo-faq');
+    window.seo.jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Library', item: 'https://dubbedanime.in/' },
+        { '@type': 'ListItem', position: 2, name: anime.title, item: pageUrl },
+      ],
+    }, 'seo-breadcrumb');
   }
 
   function toggleSynopsis() {
@@ -443,6 +619,12 @@
     const app = document.getElementById('app');
 
     if (!animeId) {
+      window.seo.apply({
+        title: 'Anime not found — DubbedAnime',
+        description: 'This anime is not in the DubbedAnime library.',
+        path: 'anime.html',
+        robots: 'noindex, follow',
+      });
       app.innerHTML = `<div class="error-msg"><h2>No anime selected</h2><p><a href="index.html">← Back to browse</a></p></div>`;
       return;
     }
@@ -453,6 +635,12 @@
       supabaseClient.from('dubs').select('*').eq('anime_id', animeId).order('platform'),
     ]);
     if (animeRes.error || !animeRes.data) {
+      window.seo.apply({
+        title: 'Anime not found — DubbedAnime',
+        description: 'This anime is not in the DubbedAnime library.',
+        path: `anime.html?id=${encodeURIComponent(animeId)}`,
+        robots: 'noindex, follow',
+      });
       app.innerHTML = `<div class="error-msg"><h2>Anime not found</h2><p><a href="index.html">← Back to browse</a></p></div>`;
       return;
     }
@@ -463,6 +651,7 @@
     );
 
     app.innerHTML = renderPage(animeData, seasonsData, dubsData);
+    applyAnimeSeo(animeData, dubsData);
     window.browseNav.mountAnimeBackLink(document.getElementById('animeBackSlot'), fromPage);
     fillPosterFromMal(animeData);
     renderWatchRow();
@@ -584,6 +773,7 @@
       const url = json.data?.Media?.coverImage?.extraLarge || json.data?.Media?.coverImage?.large;
       const poster = document.querySelector('.poster');
       if (!url || !poster) return;
+      window.seo.setImage(url);
       const img = document.createElement('img');
       img.alt = anime.title;
       img.src = url;

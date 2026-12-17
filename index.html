@@ -1,12 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DubbedAnime — Indian Language Anime Dubs Directory</title>
-  <meta name="description" content="Find anime dubbed in Tamil, Telugu, Hindi, Malayalam, and Kannada. Discover where to watch your favourite anime in your language." />
-  <meta property="og:title" content="DubbedAnime" />
-  <meta property="og:description" content="Indian language anime dub directory" />
+  <title>Dubbed Anime List — Tamil, Hindi & Telugu | DubbedAnime</title>
+  <meta name="description" content="Indian dubbed anime list for Tamil, Telugu, Hindi, Malayalam, and Kannada. See which series and movies are dubbed, and where to stream them." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d0d14" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DubbedAnime" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://dubbedanime.in/" />
+  <meta property="og:title" content="Dubbed Anime List — Tamil, Hindi & Telugu | DubbedAnime" />
+  <meta property="og:description" content="Indian dubbed anime list for Tamil, Telugu, Hindi, Malayalam, and Kannada. See which series and movies are dubbed, and where to stream them." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Dubbed Anime List — Tamil, Hindi & Telugu | DubbedAnime" />
+  <meta name="twitter:description" content="Indian dubbed anime list for Tamil, Telugu, Hindi, Malayalam, and Kannada. See which series and movies are dubbed, and where to stream them." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://dubbedanime.in/#website",
+        "name": "DubbedAnime",
+        "url": "https://dubbedanime.in/",
+        "description": "Indian dubbed anime list for Tamil, Telugu, Hindi, Malayalam, and Kannada. See which series and movies are dubbed, and where to stream them.",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://dubbedanime.in/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://dubbedanime.in/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://dubbedanime.in/#organization",
+        "name": "DubbedAnime",
+        "url": "https://dubbedanime.in/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is DubbedAnime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DubbedAnime is a directory of anime dubbed in Tamil, Telugu, Hindi, Malayalam, and Kannada. It records the language, platform, and dub status. It does not host or stream episodes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I find a Tamil dubbed anime list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the Tamil dubbed anime list. It shows series and movies with a Tamil dub and the platform where that dub is available."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I find a Hindi dubbed anime list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the Hindi dubbed anime list. It shows series and movies with a Hindi dub and the platform where that dub is available."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does DubbedAnime stream anime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. DubbedAnime lists where a dub is available. It does not host video."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I add a missing dub?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use Add a Dub and send the anime, language, platform, and status. DubbedAnime reviews the submission before it appears in the list."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="seo.js"></script>
+  <script>window.seo.applyLibrary();</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -160,6 +250,18 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+    }
+    a.chip { text-decoration: none; color: var(--text-muted); font: inherit; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     .divider { width: 1px; height: 28px; background: var(--border); flex-shrink: 0; }
     select.filter-select {
@@ -400,6 +502,38 @@
       font-size: 0.85rem;
     }
     footer a { color: var(--accent); text-decoration: none; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .seo-copy, .catalog-index {
+      max-width: 960px;
+      margin: 48px auto 0;
+      padding: 0 24px;
+    }
+    .seo-copy h2,     .catalog-index h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    .catalog-index h3 { font-size: 1rem; margin: 22px 0 10px; }
+    .catalog-index h3 a { color: inherit; text-decoration: none; }
+    .catalog-index h3 a:hover { color: var(--accent); }
+    .seo-copy p, .catalog-index > p {
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .seo-faq details { border-top: 1px solid var(--border); padding: 10px 0; }
+    .seo-faq summary { cursor: pointer; font-weight: 600; }
+    .seo-faq a { color: var(--accent); }
+    .catalog-index ul { list-style: none; columns: 3; column-gap: 28px; margin: 0 0 8px; }
+    .catalog-index li { break-inside: avoid; margin: 0 0 10px; font-size: 0.9rem; }
+    .catalog-index a { color: var(--text); text-decoration: none; }
+    .catalog-index a:hover { color: var(--accent); }
+    .catalog-langs { display: block; color: var(--text-muted); font-size: 0.75rem; }
+    @media (max-width: 800px) { .catalog-index ul { columns: 2; } }
+    @media (max-width: 520px) { .catalog-index ul { columns: 1; } }
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
@@ -430,9 +564,11 @@
   <section class="hero">
     <h1>Find Anime Dubbed in<br><em>Your Language</em></h1>
     <p>Discover which anime are dubbed in Tamil, Telugu, Hindi, Malayalam, and Kannada — and where to stream them.</p>
+    <noscript><p>Turn on JavaScript to search the library and open each dub list.</p></noscript>
   </section>
 
   <div class="search-wrap">
+    <label class="sr-only" for="searchInput">Search anime by name</label>
     <input type="search" id="searchInput" placeholder="Search anime by name…" autocomplete="off" />
     <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -444,12 +580,12 @@
     <div class="filter-row">
       <span class="filter-label">Language</span>
       <div class="filter-group" id="langFilters">
-        <button class="chip active" data-lang="All">All</button>
-        <button class="chip" data-lang="Tamil">Tamil</button>
-        <button class="chip" data-lang="Telugu">Telugu</button>
-        <button class="chip" data-lang="Hindi">Hindi</button>
-        <button class="chip" data-lang="Malayalam">Malayalam</button>
-        <button class="chip" data-lang="Kannada">Kannada</button>
+        <a class="chip active" data-lang="All" href="index.html">All</a>
+        <a class="chip" data-lang="Tamil" href="index.html?lang=Tamil">Tamil</a>
+        <a class="chip" data-lang="Telugu" href="index.html?lang=Telugu">Telugu</a>
+        <a class="chip" data-lang="Hindi" href="index.html?lang=Hindi">Hindi</a>
+        <a class="chip" data-lang="Malayalam" href="index.html?lang=Malayalam">Malayalam</a>
+        <a class="chip" data-lang="Kannada" href="index.html?lang=Kannada">Kannada</a>
       </div>
     </div>
     <!-- Row 2: Genre / Type / Status -->
@@ -530,11 +666,325 @@
   <div class="updates-list" id="updatesList">
     <p style="color:var(--text-muted);font-size:.9rem;padding:12px 0">Loading recent updates…</p>
   </div>
+
+  <section class="seo-copy seo-faq" id="faq">
+    <h2>Dubbed anime questions</h2>
+    <details open>
+      <summary>What is DubbedAnime?</summary>
+      <p>DubbedAnime is a directory of anime dubbed in Tamil, Telugu, Hindi, Malayalam, and Kannada. It records the language, platform, and dub status. It does not host or stream episodes.</p>
+    </details>
+    <details>
+      <summary>Where can I find a Tamil dubbed anime list?</summary>
+      <p>Open the <a href="index.html?lang=Tamil">Tamil dubbed anime list</a>. It shows series and movies with a Tamil dub and the platform where that dub is available.</p>
+    </details>
+    <details>
+      <summary>Where can I find a Hindi dubbed anime list?</summary>
+      <p>Open the <a href="index.html?lang=Hindi">Hindi dubbed anime list</a>. It shows series and movies with a Hindi dub and the platform where that dub is available.</p>
+    </details>
+    <details>
+      <summary>Does DubbedAnime stream anime?</summary>
+      <p>No. DubbedAnime lists where a dub is available. It does not host video.</p>
+    </details>
+    <details>
+      <summary>How do I add a missing dub?</summary>
+      <p>Use <a href="submit.html">Add a Dub</a> and send the anime, language, platform, and status. DubbedAnime reviews the submission before it appears in the list.</p>
+    </details>
+  </section>
+
+  <!-- seo-catalog:start -->
+  <section class="catalog-index" id="dubbed-anime-list">
+    <h2>Dubbed anime list</h2>
+    <p>DubbedAnime currently lists 266 anime. Titles with a dub row: 147 Tamil, 145 Telugu, 263 Hindi, no Malayalam yet, 1 Kannada.</p>
+    <h3><a href="index.html?type=Series">Dubbed anime series</a></h3>
+    <ul>
+        <li><a href="anime.html?id=71">365 Days to the Wedding</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=105">A Condition Called Love</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=62">A Couple of Cuckoos</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=60">A Gatherer's Adventure in Isekai</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=59">A Misanthrope Teaches a Class for Demi-Humans</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=106">A Salad Bowl of Eccentrics</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=61">A Wild Last Boss Appeared!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=107">After School Dice Club</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=108">Agents of the Four Seasons: Dance of Spring</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=63">Akebi's Sailor Uniform</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=109">Akudama Drive</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=242">Akuma Kun</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=57">Alya Sometimes Hides Her Feelings in Russian</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=110">Ameku M.D.: Doctor Detective</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=58">An Adventurer's Daily Grind at Age 29</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=111">An Archdemon’s Dilemma: How to Love Your Elf Bride</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=112">An Observation Log of My Fiancée Who Calls Herself a Villainess</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=49">Arifureta: From Commonplace to World's Strongest</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=10">Assassination Classroom</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=11">Attack on Titan</a> <span class="catalog-langs">Tamil, Telugu, Hindi, Kannada</span></li>
+        <li><a href="anime.html?id=252">Baki</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=240">Baki Hanma</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=254">Baki-Dou: The Invincible Samurai</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=113">Banished from the Hero’s Party, I Decided to Live a Quiet Life in the Countryside</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=114">Bartender: Glass of God</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=55">Berserk of gluttony</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=45">Black Butler</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=52">Black clover</a> <span class="catalog-langs">Tamil, Hindi</span></li>
+        <li><a href="anime.html?id=115">Black Torch</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=208">Blue Box</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=6">Blue Lock</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=65">Bucchigiri?!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=116">Buddy Daddies</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=64">Bye Bye, Earth</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=53">Campfire Cooking in Another World with My Absurd Skill</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=117">Catch Me at the Ballpark!</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=16">Chainsaw Man</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=262">Chainsmoker Cat</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=66">Chillin' in Another World with Level 2 Super Cheat Powers</a> <span class="catalog-langs">Tamil, Telugu</span></li>
+        <li><a href="anime.html?id=30">Classroom of the Elite</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=67">Clevatess</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=38">Code Geass</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=118">Daemons of the Shadow Realm</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=14">Dan Da Dan</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=256">Dandelion</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=70">Dark Moon: The Blood Altar</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=39">Darling in the FranXX</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=119">Days with My Stepsister</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=69">Dead Mount Death Play</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=15">Death Note</a> <span class="catalog-langs">Tamil</span></li>
+        <li><a href="anime.html?id=245">Delicious in Dungeon</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=68">Demon Lord, Retry!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=2">Demon Slayer: Kimetsu no Yaiba</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=239">Detective Conan: The Culprit Hanzawa</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=237">Detective Conan: Zero's Tea Time</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=8">Dr. Stone</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=25">Dragon Ball Daima</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=72">Easygoing Territory Defense by the Optimistic Lord</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=120">Eren the Southpaw</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=264">Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=23">Fairy Tail</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=26">Fire Force</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=266">Firefly Weeding</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=267">Fool Night</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=5">Frieren: Beyond Journey's End</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=121">Fullmetal Alchemist: Brotherhood</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=47">Gachiakuta</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=258">Gantz</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=247">Garouden: The Way of the Lone Wolf</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=236">Ghost in the Shell: SAC_2045</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=209">Ghost in the Shell: Stand Alone Complex</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=122">Girls’ Frontline</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=74">Gods' Games We Play</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=73">Good Bye, Dragon Life</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=9">Haikyu!!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=76">Hana-Kimi</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=123">Hanaori-san Still Wants to Fight in the Next Life</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=124">Handyman Saitou in another world</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=125">Heroines Run the Show</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=75">Hokkaido Gals Are Super Adorable!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=37">Horimiya</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=22">Hunter x Hunter</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=126">I Became a Legend after My 10 Year-Long Last Stand</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=127">I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=128">I Left My A-Rank Party to Help My Former Students Reach the Dungeon Depths!</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=129">I Shall Survive Using Potions!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=130">I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=79">I'll Become a Villainess Who Goes Down in History</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=77">I'm Getting Married to a Girl I Hate in My Class</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=78">I'm in Love with the Villainess</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=131">If My Favorite Pop Idol Made It to the Budokan, I Would Die</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=132">Jaadugar: A Witch in Mongolia</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=36">JoJo's Bizarre Adventure</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=1">Jujutsu Kaisen</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=7">Kaiju No. 8</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=133">KamiKatsu: Working for God in a Godless World</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=135">Konosuba</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=134">KonoSuba: An Explosion on This Wonderful World!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=136">Kunon the Sorcerer Can See</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=80">Let's Play</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=251">Leviathan</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=137">Liar Game</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=43">Log Horizon</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=238">Lookism</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=138">Lord of Mysteries</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=84">Magic Maker: How to Make Magic in Another World</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=83">Makeine: Too Many Losing Heroines!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=139">Marriagetoxin</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=140">Masamune-kun’s Revenge</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=28">Mashle: Magic and Muscles</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=141">May I Ask for One Final Thing?</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=82">Mechanical Marie</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=142">Metallic Rouge</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=143">Miss Kuroitsu from the Monster Development Department</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=207">Mob Psycho 100</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=144">Mobile Suit Gundam: The Witch from Mercury</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=145">More than a Married Couple, but Not Lovers</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=33">Mushoku Tensei</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=146">My Clueless First Friend</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=34">My Dress-Up Darling</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=249">My Happy Marriage</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=17">My Hero Academia</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=147">My Love Story with Yamada-kun at Lv999</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=148">My One-Hit Kill Sister</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=81">My Status as an Assassin Obviously Exceeds the Hero's</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=85">My Tiny Senpai</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=149">My Unique Skill Makes Me OP even at Level 1</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=12">Naruto</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=48">Naruto Shippuden</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=150">New Saga</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=86">Nina the Starry Bride</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=87">No Longer Allowed in Another World</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=151">Once Upon a Witch’s Death</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=29">One Piece</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=13">One-Punch Man</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=241">Onimusha</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=56">Oshi no Ko</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=152">Overgeared</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=153">Overlord</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=244">Pokémon Concierge</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=88">Possibly the Greatest Alchemist of All Time</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=265">Psyren</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=89">Quality Assurance in Another World</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=41">Radiant</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=27">Ranking of Kings</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=248">Ranma 1/2 (2024)</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=54">Re:monster</a> <span class="catalog-langs">Tamil, Telugu</span></li>
+        <li><a href="anime.html?id=21">Re:Zero – Starting Life in Another World</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=155">Reborn as a Vending Machine, I Now Wander the Dungeon</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=156">Reign of the Seven Spellblades</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=90">Release That Witch</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=154">ReLIFE</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=157">Rent-a-Girlfriend</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=158">Robotics;Notes</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=159">Roll Over and Die</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=44">Rurouni Kenshin</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=250">Sakamoto Days</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=243">Scott Pilgrim Takes Off</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=91">Sentenced to Be a Hero</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=19">Shangri-La Frontier</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=161">She Professed Herself Pupil of the Wise Man</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=162">Shoot! Goal to the Future</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=160">SK8 the Infinity</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=261">Smoking Behind the Supermarket with You</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=163">Snowball Earth</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=4">Solo Leveling</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=259">Sparks of Tomorrow</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=3">Spy x Family</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=255">Steel Ball Run</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=165">Sword Art Online</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=166">Teogonia</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=20">That Time I Got Reincarnated as a Slime</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=42">The Ancient Magus' Bride</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=167">The Angel Next Door Spoils Me Rotten</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=46">The Apothecary Diaries</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=168">The Beginning After the End</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=169">The Case Study of Vanitas</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=93">The Daily Life of the Immortal King</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=170">The Detective Is Already Dead</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=171">The Drops of God</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=172">The Elusive Samurai</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=173">The Exiled Heavy Knight Knows How to Game the System</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=92">The God of High School</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=174">The Gorilla God’s Go-To Girl</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=175">The Great Cleric</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=246">The Grimm Variations</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=176">The Iceblade Sorcerer Shall Rule the World</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=177">The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=178">The Maid I Hired Recently Is Mysterious</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=179">The Many Sides of Voice Actor Radio</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=210">The Ramparts of Ice</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=180">The Red Ranger Becomes an Adventurer in Another World</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=181">The Reincarnation Of The Strongest Exorcist In Another World</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=35">The Rising of the Shield Hero</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=182">The Shiunji Family Children</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=183">The Strongest Magician in the Demon Lord’s Army Was a Human</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=184">The Strongest Tank’s Labyrinth Raids -A Tank with a Rare 9999 Resistance Skill Got Kicked from the Hero’s Party-</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=253">The Summer Hikaru Died</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=185">The Unaware Atelier Meister</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=186">The Warrior Princess and the Barbaric King</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=97">The Weakest Tamer Began a Journey to Pick Up Trash</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=96">There Was a Cute Girl in the Hero's Party, So I Tried Confessing to Her</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=260">Thunder 3</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=187">To Be Hero X</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=188">Toilet-bound Hanako-kun</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=95">Tojima Wants to Be a Kamen Rider</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=189">Tokyo 24th Ward</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=104">Tokyo Ghoul</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=40">Tokyo Revengers</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=190">Tomb Raider King</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=191">Tomo-chan Is a Girl!</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=24">Tower of God</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=192">Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=193">Trigun Stargaze</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=94">Trillion Game</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=194">True Beauty</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=32">Tsukimichi: Moonlit Fantasy</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=195">Twilight Out of Focus</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=196">Tying the Knot with an Amagami Sister</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=198">Vampire Dormitory</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=199">Villainess Level 99: I May Be the Hidden Boss But I’m Not the Demon Lord</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=18">Vinland Saga</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=200">Viral Hit</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=197">VTuber Legend: How I Went Viral after Forgetting to Turn Off My Stream</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=201">Watari-kun’s ****** Is About to Collapse</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=203">Why Does Nobody Remember Me in This World</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=204">Why Raeliana Ended Up at the Duke’s Mansion</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=31">Wind Breaker</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=98">Wistoria: Wand and Sword</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=257">Witch Hat Atelier</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=99">With You, Our Love Will Make It Through</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=51">You and I Are Polar Opposites</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=100">You are Ms. Servant</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=206">Yuri on Ice</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=101">Zenshu</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=102">Zom 100: Bucket List of the Dead</a> <span class="catalog-langs">Hindi</span></li>
+    </ul>
+    <h3><a href="index.html?type=Movie">Dubbed anime movies</a></h3>
+    <ul>
+        <li><a href="anime.html?id=216">Altered Carbon: Resleeved</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=225">Baki Hanma vs Kengan Ashura</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=223">Black Clover: Sword of the Wizard King</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=103">Dragon Ball Super: Super Hero</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=220">Earwig and the Witch</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=230">Final Fantasy: The Spirits Within</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=219">Ghost in the Shell: SAC_2045 Sustainable War</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=217">Howl's Moving Castle</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=231">Iron Man: Rise of Technovore</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=212">Kiki's Delivery Service</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=228">Lost in Starlight</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=233">Milky Subway: The Galactic Limited Express</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=235">Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=229">Mononoke the Movie: Chapter II — The Ashes of Rage</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=227">Mononoke the Movie: Phantom in the Rain</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=211">My Neighbor Totoro</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=224">My Oni Girl</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=213">Pokémon: Mewtwo Strikes Back — Evolution</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=218">Ponyo</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=215">Princess Mononoke</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=232">Scarlet</a> <span class="catalog-langs">Tamil, Telugu, Hindi</span></li>
+        <li><a href="anime.html?id=214">Spirited Away</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=50">Spy x Family: Code White</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=221">Stand by Me Doraemon</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=222">Stand by Me Doraemon 2</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=164">Suzume</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=226">The Imaginary</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=234">The Ribbon Hero</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=202">Weathering With You</a> <span class="catalog-langs">Hindi</span></li>
+        <li><a href="anime.html?id=205">Your Name</a> <span class="catalog-langs">Hindi</span></li>
+    </ul>
+  </section>
+  <!-- seo-catalog:end -->
 </main>
 
 <footer>
   <p>DubbedAnime — community-driven directory of Indian language anime dubs</p>
-  <p style="margin-top:8px"><a href="submit.html">Submit an anime or dub</a></p>
+  <nav class="footer-links" aria-label="Browse">
+    <a href="index.html">Library</a>
+    <a href="schedule.html">Schedule</a>
+    <a href="index.html?lang=Tamil">Tamil dubs</a>
+    <a href="index.html?lang=Telugu">Telugu dubs</a>
+    <a href="index.html?lang=Hindi">Hindi dubs</a>
+    <a href="index.html?lang=Malayalam">Malayalam dubs</a>
+    <a href="index.html?lang=Kannada">Kannada dubs</a>
+    <a href="index.html?type=Series">Series</a>
+    <a href="index.html?type=Movie">Movies</a>
+    <a href="submit.html">Add a dub</a>
+  </nav>
 </footer>
 
 <script src="supabase-config.js"></script>
@@ -768,6 +1218,72 @@
       </div>`).join('');
   }
 
+  const HOME_HEADING = 'Find Anime Dubbed in<br><em>Your Language</em>';
+  const HOME_LEDE = 'Discover which anime are dubbed in Tamil, Telugu, Hindi, Malayalam, and Kannada — and where to stream them.';
+
+  function syncLibraryHeading() {
+    const h1 = document.querySelector('.hero h1');
+    const lede = document.querySelector('.hero p');
+    if (!h1 || !lede) return;
+    const clean = !currentGenre && !currentStatus
+      && !searchQuery && currentPage === 1 && currentSort === 'recently_added';
+    const langCopy = clean && !currentType ? window.seo.languages[currentLang] : null;
+    if (langCopy) {
+      const em = document.createElement('em');
+      em.textContent = currentLang;
+      h1.replaceChildren(em, document.createTextNode(' Dubbed Anime List'));
+      lede.textContent = langCopy.description;
+      return;
+    }
+    const typeCopy = clean && (!currentLang || currentLang === 'All') ? window.seo.types[currentType] : null;
+    if (typeCopy) {
+      h1.textContent = typeCopy.heading;
+      lede.textContent = typeCopy.description;
+      return;
+    }
+    h1.innerHTML = HOME_HEADING;
+    lede.textContent = HOME_LEDE;
+  }
+
+  function librarySeoState() {
+    return {
+      lang: currentLang,
+      genre: currentGenre,
+      type: currentType,
+      status: currentStatus,
+      sort: currentSort,
+      q: searchQuery,
+      page: currentPage,
+    };
+  }
+
+  function setHomeItemList(rows) {
+    if (!window.seo) return;
+    const clean = !currentGenre && !currentStatus
+      && !searchQuery && currentPage === 1 && currentSort === 'recently_added';
+    const isHome = clean && !currentType && (!currentLang || currentLang === 'All');
+    const isLang = clean && !currentType && currentLang && currentLang !== 'All' && window.seo.languages[currentLang];
+    const isType = clean && (!currentLang || currentLang === 'All') && window.seo.types[currentType];
+    if ((!isHome && !isLang && !isType) || !rows.length) {
+      const existing = document.getElementById('seo-itemlist');
+      if (existing) existing.remove();
+      return;
+    }
+    window.seo.jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: isLang ? `${currentLang} dubbed anime list` : isType ? window.seo.types[currentType].heading : 'Recently added anime dubs',
+      itemListOrder: 'https://schema.org/ItemListOrderDescending',
+      numberOfItems: rows.length,
+      itemListElement: rows.map((anime, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: anime.title,
+        url: `https://dubbedanime.in/anime.html?id=${anime.id}`,
+      })),
+    }, 'seo-itemlist');
+  }
+
   async function render() {
     const grid = document.getElementById('animeGrid');
     grid.innerHTML = renderSkeletons();
@@ -804,6 +1320,9 @@
 
     renderPagination(count);
     syncLibraryUrl();
+    window.seo.applyLibrary(librarySeoState());
+    syncLibraryHeading();
+    setHomeItemList(rows);
     const scrollY = window.browseNav.takeLibraryScroll();
     if (scrollY != null) {
       requestAnimationFrame(() => window.scrollTo(0, scrollY));
@@ -875,6 +1394,7 @@
   document.getElementById('langFilters').addEventListener('click', e => {
     const btn = e.target.closest('[data-lang]');
     if (!btn) return;
+    e.preventDefault();
     document.querySelectorAll('#langFilters .chip').forEach(c => c.classList.remove('active'));
     btn.classList.add('active');
     currentLang = btn.dataset.lang;
@@ -911,6 +1431,8 @@
   });
 
   applyLibraryFromUrl();
+  window.seo.applyLibrary(librarySeoState());
+  syncLibraryHeading();
   render();
   loadUpdates();
 </script>

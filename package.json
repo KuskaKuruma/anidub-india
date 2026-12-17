@@ -5,6 +5,7 @@
     "pg": "^8.16.0"
   },
   "scripts": {
-    "migrate:verify-setup": "node migrate/verify-setup.mjs"
+    "migrate:verify-setup": "node migrate/verify-setup.mjs",
+    "seo:sitemap": "node scripts/build-sitemap.mjs"
   }
 }
